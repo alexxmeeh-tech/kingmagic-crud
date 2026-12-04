@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KingMagic | Carrito y Gestión de Catálogo</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>KINGMAGIC</h1>
+      <span>Tienda de Ropa Juvenil · Carrito y Catálogo</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="menu.html">Menú</a>
+      <a href="carrito.html" class="activo">Carrito / Catálogo</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="promociones.html">Promociones</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel formulario-panel">
+      <h2 id="tituloFormulario">Registrar Nueva Prenda</h2>
+      <form id="formPrenda" novalidate>
+        <input type="hidden" id="prendaId">
+
+        <div class="campo">
+          <label for="nombre">Nombre de la prenda</label>
+          <input type="text" id="nombre" placeholder="Ej. Hoodie Streetwear Black">
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <input type="text" id="categoria" placeholder="Ej. Sudaderas, Chamarras, Jeans">
+        </div>
+
+        <div class="campo">
+          <label for="marca">Marca / Línea</label>
+          <input type="text" id="marca" placeholder="Ej. KingMagic Originals">
+        </div>
+
+        <div class="grid-doble">
+          <div class="campo">
+            <label for="talla">Talla</label>
+            <input type="text" id="talla" placeholder="Ej. S, M, L, XL">
+          </div>
+
+          <div class="campo">
+            <label for="anioColeccion">Año de colección</label>
+            <input type="number" id="anioColeccion" placeholder="Ej. 2026">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="stock">Ejemplares / Stock disponible</label>
+          <input type="number" id="stock" placeholder="Ej. 12">
+        </div>
+
+        <div class="acciones-form">
+          <button type="submit" id="btnGuardar" class="btn btn-primario">Guardar Prenda</button>
+          <button type="button" id="btnCancelar" class="btn btn-secundario">Limpiar</button>
+        </div>
+      </form>
+
+      <div id="mensajeEstado" class="mensaje oculto"></div>
+    </section>
+
+    <section class="panel busqueda-panel">
+      <h2>Buscar Prenda por ID</h2>
+      <div class="busqueda-barra">
+        <input type="number" id="buscarId" placeholder="Ingresa ID de prenda">
+        <button type="button" id="btnBuscarId" class="btn btn-primario">Buscar</button>
+        <button type="button" id="btnMostrarTodos" class="btn btn-secundario">Ver Todas</button>
+      </div>
+    </section>
+
+    <section class="panel tabla-panel">
+      <h2>Catálogo de Prendas</h2>
+      <div class="tabla-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Marca</th>
+              <th>Talla</th>
+              <th>Año</th>
+              <th>Stock</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaPrendas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2026 KingMagic · Panel de Catálogo e Inventario conectado a MySQL.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
